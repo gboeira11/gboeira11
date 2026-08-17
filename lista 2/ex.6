@@ -1,0 +1,11 @@
+int contarChar(char s[], int i, char c) {
+    if (s[i] == '\0') {
+        return 0;
+    }
+
+    if (s[i] == c) {
+        return 1 + contarChar(s, i + 1, c);
+    } else {
+        return contarChar(s, i + 1, c);
+    }
+}

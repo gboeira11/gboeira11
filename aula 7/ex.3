@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+int potencia(int base, int exp)
+{
+    int resultado = 1;
+    int i;
+
+    for(i = 1; i <= exp; i++)
+    {
+        resultado = resultado * base;
+    }
+
+    return resultado;
+}
+
+int fatorial(int n)
+{
+    int fat = 1;
+    int i;
+
+    for(i = 1; i <= n; i++)
+    {
+        fat = fat * i;
+    }
+
+    return fat;
+}
+
+int ehPrimo(int n)
+{
+    int i;
+
+    for(i = 2; i < n; i++)
+    {
+        if(n % i == 0)
+        {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+int main()
+{
+    int num;
+
+    printf("Digite um numero: ");
+    scanf("%d", &num);
+
+    printf("Potencia ao quadrado: %d\n", potencia(num, 2));
+
+    printf("Fatorial: %d\n", fatorial(num));
+
+    if(ehPrimo(num) == 1)
+    {
+        printf("E primo\n");
+    }
+    else
+    {
+        printf("Nao e primo\n");
+    }
+
+    return 0;
+}

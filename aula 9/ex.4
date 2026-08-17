@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+int somaVetor(int v[], int n)
+{
+    if (n == 1)
+    {
+        return v[0];
+    }
+
+    return v[0] + somaVetor(v + 1, n - 1);
+}
+
+int main()
+{
+    int v[5];
+    int i;
+    int soma = 0;
+
+    printf("Digite 5 numeros:\n");
+
+    for (i = 0; i < 5; i++)
+    {
+        scanf("%d", &v[i]);
+    }
+
+    printf("Soma com recursao: %d\n", somaVetor(v, 5));
+
+    for (i = 0; i < 5; i++)
+    {
+        soma = soma + v[i];
+    }
+
+    printf("Soma com for: %d\n", soma);
+
+    return 0;
+}

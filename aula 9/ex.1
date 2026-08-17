@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+int maior(int v[], int n)
+{
+    int m;
+
+    if (n == 1)
+    {
+        return v[0];
+    }
+
+    m = maior(v + 1, n - 1);
+
+    if (v[0] > m)
+    {
+        return v[0];
+    }
+
+    return m;
+}
+
+int main()
+{
+    int vetor[5];
+    int i;
+
+    printf("Digite 5 numeros:\n");
+
+    for (i = 0; i < 5; i++)
+    {
+        scanf("%d", &vetor[i]);
+    }
+
+    printf("Maior elemento: %d\n", maior(vetor, 5));
+
+    return 0;
+}

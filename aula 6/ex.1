@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+struct Produto
+{
+    char nome[30];
+    float preco;
+    int quantidade;
+};
+
+int main()
+{
+    struct Produto produto;
+    float total;
+
+    printf("Nome: ");
+    scanf("%s", produto.nome);
+
+    printf("Preco: ");
+    scanf("%f", &produto.preco);
+
+    printf("Quantidade: ");
+    scanf("%d", &produto.quantidade);
+
+    total = produto.preco * produto.quantidade;
+
+    printf("\nNome : %s\n", produto.nome);
+    printf("Preco : R$ %.2f\n", produto.preco);
+    printf("Quantidade : %d\n", produto.quantidade);
+    printf("---------------------------------\n");
+    printf("Valor total em estoque : R$ %.2f\n", total);
+
+    return 0;
+}

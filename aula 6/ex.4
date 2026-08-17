@@ -1,0 +1,68 @@
+#include <stdio.h>
+
+struct produto {
+    char nome[20];
+    float preco;
+    int quantidade;
+};
+
+int main() {
+
+    int n, i;
+    float total, totalGeral = 0;
+    int maior = 0;
+
+    printf("Digite a quantidade de produtos: ");
+    scanf("%d", &n);
+
+    struct produto p[n];
+
+    for(i = 0; i < n; i++) {
+
+        printf("\nProduto %d\n", i + 1);
+
+        printf("Nome: ");
+        scanf("%s", p[i].nome);
+
+        printf("Preco: ");
+        scanf("%f", &p[i].preco);
+
+        printf("Quantidade: ");
+        scanf("%d", &p[i].quantidade);
+    }
+
+    for(i = 1; i < n; i++) {
+
+        if((p[i].preco * p[i].quantidade) >
+           (p[maior].preco * p[maior].quantidade)) {
+
+            maior = i;
+        }
+    }
+
+    printf("\nProduto\tPreco\tQtd\tTotal\n");
+    printf("-----------------------------------\n");
+
+    // Mostrar a tabela e calcular o total geral
+    for(i = 0; i < n; i++) {
+
+        total = p[i].preco * p[i].quantidade;
+
+        printf("%s\t%.2f\t%d\t%.2f\n",
+               p[i].nome,
+               p[i].preco,
+               p[i].quantidade,
+               total);
+
+        totalGeral = totalGeral + total;
+    }
+
+    printf("-----------------------------------\n");
+    printf("Total geral: R$ %.2f\n", totalGeral);
+
+    printf("Maior estoque: %s (R$ %.2f)\n",
+           p[maior].nome,
+           p[maior].preco * p[maior].quantidade);
+
+    return 0;
+}

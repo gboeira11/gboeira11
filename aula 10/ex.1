@@ -1,0 +1,56 @@
+#include <stdio.h>
+
+int main()
+{
+    int vetor[30];
+    int i;
+    int numero = 30;
+
+    int contLinear = 0;
+    int contBinaria = 0;
+
+    int inicio = 0;
+    int fim = 29;
+    int meio;
+
+    for (i = 0; i < 30; i++)
+    {
+        vetor[i] = i + 1;
+    }
+
+    for (i = 0; i < 30; i++)
+    {
+        contLinear++;
+
+        if (vetor[i] == numero)
+        {
+            break;
+        }
+    }
+
+    while (inicio <= fim)
+    {
+        contBinaria++;
+
+        meio = (inicio + fim) / 2;
+
+        if (vetor[meio] == numero)
+        {
+            break;
+        }
+
+        if (numero > vetor[meio])
+        {
+            inicio = meio + 1;
+        }
+        else
+        {
+            fim = meio - 1;
+        }
+    }
+
+    printf("Comparacoes da busca linear: %d\n", contLinear);
+    printf("Comparacoes da busca binaria: %d\n", contBinaria);
+
+    return 0;
+}

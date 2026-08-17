@@ -1,0 +1,51 @@
+#include <stdio.h>
+
+
+struct aluno {
+    char nome[20];
+    float nota;
+};
+
+int main() {
+
+    int n;
+    int i;
+    float soma = 0;
+    float media;
+    int cont = 0;
+
+    printf("Quantidade de alunos: ");
+    scanf("%d", &n);
+
+    struct aluno a[n];
+
+    for(i = 0; i < n; i++) {
+
+        printf("\nNome: ");
+        scanf("%s", a[i].nome);
+
+        printf("Nota: ");
+        scanf("%f", &a[i].nota);
+
+        soma = soma + a[i].nota;
+    }
+
+    media = soma / n;
+
+    printf("\nBOLETIM\n");
+
+    for(i = 0; i < n; i++) {
+        printf("%s - %.1f\n", a[i].nome, a[i].nota);
+    }
+
+    for(i = 0; i < n; i++) {
+        if(a[i].nota > media) {
+            cont++;
+        }
+    }
+
+    printf("\nMedia da turma: %.1f\n", media);
+    printf("Alunos acima da media: %d\n", cont);
+
+    return 0;
+}

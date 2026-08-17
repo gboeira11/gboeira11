@@ -1,0 +1,20 @@
+int buscaBinaria(int v[], int n, int alvo) {
+    int inicio = 0;
+    int fim = n - 1;
+
+    while (inicio <= fim) {
+        int meio = (inicio + fim) / 2;
+
+        if (v[meio] == alvo) {
+            return meio;
+        }
+        else if (alvo > v[meio]) {
+            inicio = meio + 1;
+        }
+        else {
+            fim = meio - 1;
+        }
+    }
+
+    return -1;
+}

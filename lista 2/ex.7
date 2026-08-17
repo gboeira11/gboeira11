@@ -1,0 +1,11 @@
+int ehPalindromo(char s[], int ini, int fim) {
+    if (ini >= fim) {
+        return 1;
+    }
+
+    if (s[ini] != s[fim]) {
+        return 0;
+    }
+
+    return ehPalindromo(s, ini + 1, fim - 1);
+}

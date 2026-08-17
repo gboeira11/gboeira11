@@ -1,0 +1,19 @@
+void quicksort(int v[], int inicio, int fim, int n)
+{
+    if (inicio < fim)
+    {
+        int p = particionar(v, inicio, fim);
+
+        printf("Pivo posicionado em %d: ", p);
+
+        for (int i = 0; i < n; i++)
+        {
+            printf("%d ", v[i]);
+        }
+
+        printf("\n");
+
+        quicksort(v, inicio, p - 1, n);
+        quicksort(v, p + 1, fim, n);
+    }
+}

@@ -1,0 +1,50 @@
+#include <stdio.h>
+
+struct aluno {
+    char nome[20];
+    float nota;
+};
+
+int main() {
+
+    int n, i;
+    int maior, menor;
+
+    printf("Digite a quantidade de alunos: ");
+    scanf("%d", &n);
+
+    struct aluno a[n];
+
+    for(i = 0; i < n; i++) {
+
+        printf("\nNome: ");
+        scanf("%s", a[i].nome);
+
+        printf("Nota: ");
+        scanf("%f", &a[i].nota);
+    }
+
+    // Começa assumindo que o primeiro aluno
+    // tem a maior e a menor nota
+    maior = 0;
+    menor = 0;
+
+    for(i = 1; i < n; i++) {
+
+        if(a[i].nota > a[maior].nota) {
+            maior = i;
+        }
+
+        if(a[i].nota < a[menor].nota) {
+            menor = i;
+        }
+    }
+
+    printf("\nAluno com a maior nota:\n");
+    printf("%s - %.1f\n", a[maior].nome, a[maior].nota);
+
+    printf("\nAluno com a menor nota:\n");
+    printf("%s - %.1f\n", a[menor].nome, a[menor].nota);
+
+    return 0;
+}

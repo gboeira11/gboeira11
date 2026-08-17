@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+float somar(float x, float y)
+{
+    return x + y;
+}
+
+float subtrair(float x, float y)
+{
+    return x - y;
+}
+
+float multiplicar(float x, float y)
+{
+    return x * y;
+}
+
+float dividir(float x, float y)
+{
+    if (y == 0)
+    {
+        printf("Nao e possivel dividir por zero!\n");
+        return 0;
+    }
+
+    return x / y;
+}
+
+int main()
+{
+    float a, b;
+
+    printf("Digite o primeiro numero: ");
+    scanf("%f", &a);
+
+    printf("Digite o segundo numero: ");
+    scanf("%f", &b);
+
+    printf("Soma: %.2f\n", somar(a, b));
+    printf("Subtracao: %.2f\n", subtrair(a, b));
+    printf("Multiplicacao: %.2f\n", multiplicar(a, b));
+    printf("Divisao: %.2f\n", dividir(a, b));
+
+    return 0;
+}

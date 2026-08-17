@@ -1,0 +1,112 @@
+#include <stdio.h>
+
+void imprimirMenu()
+{
+    printf("\n1 - Media\n");
+    printf("2 - Primo\n");
+    printf("3 - Potencia\n");
+    printf("0 - Sair\n");
+}
+
+float calcularMedia(float a, float b, float c)
+{
+    return (a + b + c) / 3;
+}
+
+int ehPrimo(int n)
+{
+    int i;
+
+    for(i = 2; i < n; i++)
+    {
+        if(n % i == 0)
+        {
+            return 0;
+        }
+    }
+
+    return 1;
+}
+
+int potencia(int base, int exp)
+{
+    int resultado = 1;
+    int i;
+
+    for(i = 1; i <= exp; i++)
+    {
+        resultado = resultado * base;
+    }
+
+    return resultado;
+}
+
+int main()
+{
+    int opcao = 1;
+
+    while(opcao != 0)
+    {
+        imprimirMenu();
+
+        printf("Escolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        switch(opcao)
+        {
+            case 1:
+            {
+                float n1, n2, n3;
+
+                printf("Digite as 3 notas: ");
+                scanf("%f %f %f", &n1, &n2, &n3);
+
+                printf("Media = %.2f\n", calcularMedia(n1, n2, n3));
+                break;
+            }
+
+            case 2:
+            {
+                int num;
+
+                printf("Digite um numero: ");
+                scanf("%d", &num);
+
+                if(ehPrimo(num))
+                {
+                    printf("E primo\n");
+                }
+                else
+                {
+                    printf("Nao e primo\n");
+                }
+
+                break;
+            }
+
+            case 3:
+            {
+                int base, exp;
+
+                printf("Digite a base: ");
+                scanf("%d", &base);
+
+                printf("Digite o expoente: ");
+                scanf("%d", &exp);
+
+                printf("Resultado = %d\n", potencia(base, exp));
+
+                break;
+            }
+
+            case 0:
+                printf("Saindo...\n");
+                break;
+
+            default:
+                printf("Opcao invalida!\n");
+        }
+    }
+
+    return 0;
+}

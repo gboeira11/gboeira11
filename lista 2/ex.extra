@@ -1,0 +1,9 @@
+int somaVetor(int v[], int n) {
+    if (n == 0) {
+        return 0;
+    } else {
+        return v[n - 1] + somaVetor(v, n - 1);
+    }
+}
+
+Caso-base: é quando n == 0. Nesse caso, o vetor não tem mais elementos para somar, então a função retorna 0.
