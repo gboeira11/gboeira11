@@ -1,0 +1,55 @@
+#include <stdio.h>
+
+struct Aluno {
+    char nome[50];
+    float nota1;
+    float nota2;
+    float nota3;
+    float media;
+};
+
+struct Aluno calcularMedia(struct Aluno a) {
+    a.media = (a.nota1 + a.nota2 + a.nota3) / 3.0;
+    return a;
+}
+
+char definirConceito(float media) {
+    if (media >= 9.0) return 'A';
+    if (media >= 7.5) return 'B';
+    if (media >= 6.0) return 'C';
+    return 'D';
+}
+
+void imprimirAluno(struct Aluno a) {
+    char conceito = definirConceito(a.media);
+    printf("Nome: %-15s | Media: %.2f | Conceito: %c\n", a.nome, a.media, conceito);
+}
+
+int main() {
+    int n;
+
+    printf("Quantos alunos deseja cadastrar? ");
+    scanf("%d", &n);
+
+    struct Aluno turma[n];
+
+    for (int i = 0; i < n; i++) {
+        printf("\nAluno %d - Nome: ", i + 1);
+        scanf(" %[^\n]", turma[i].nome);
+        printf("Nota 1: ");
+        scanf("%f", &turma[i].nota1);
+        printf("Nota 2: ");
+        scanf("%f", &turma[i].nota2);
+        printf("Nota 3: ");
+        scanf("%f", &turma[i].nota3);
+
+        turma[i] = calcularMedia(turma[i]);
+    }
+
+    printf("\n--- BOLETIM DA TURMA ---\n");
+    for (int i = 0; i < n; i++) {
+        imprimirAluno(turma[i]);
+    }
+
+    return 0;
+}

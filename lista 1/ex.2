@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+struct Placar {
+    char time1[30];
+    int gols1;
+    char time2[30];
+    int gols2;
+};
+
+int main() {
+    struct Placar p;
+
+    printf("Nome do Time 1: ");
+    scanf(" %[^\n]", p.time1);
+    printf("Gols do Time 1: ");
+    scanf("%d", &p.gols1);
+
+    printf("Nome do Time 2: ");
+    scanf(" %[^\n]", p.time2);
+    printf("Gols do Time 2: ");
+    scanf("%d", &p.gols2);
+
+    printf("\n--- RESULTADO ---\n");
+    printf("%s %d x %d %s\n", p.time1, p.gols1, p.gols2, p.time2);
+
+    if (p.gols1 > p.gols2) {
+        printf("Vencedor: %s\n", p.time1);
+    } else if (p.gols2 > p.gols1) {
+        printf("Vencedor: %s\n", p.time2);
+    } else {
+        printf("Resultado: Empate!\n");
+    }
+
+    return 0;
+}

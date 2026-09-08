@@ -1,0 +1,43 @@
+#include <stdio.h>
+
+float somar(float a, float b) {
+    return a + b;
+}
+
+float subtrair(float a, float b) {
+    return a - b;
+}
+
+float multiplicar(float a, float b) {
+    return a * b;
+}
+
+float dividir(float a, float b) {
+    if (b == 0) {
+        printf("Erro: Divisao por zero nao existe!\n");
+        return 0.0;
+    }
+    return a / b;
+}
+
+int main() {
+    float n1, n2;
+
+    printf("Digite o primeiro numero: ");
+    scanf("%f", &n1);
+    printf("Digite o segundo numero: ");
+    scanf("%f", &n2);
+
+    printf("\n--- RESULTADOS ---\n");
+    printf("Soma:         %.2f\n", somar(n1, n2));
+    printf("Subtracao:    %.2f\n", subtrair(n1, n2));
+    printf("Multiplicacao: %.2f\n", multiplicar(n1, n2));
+
+    if (n2 != 0) {
+        printf("Divisao:      %.2f\n", dividir(n1, n2));
+    } else {
+        dividir(n1, n2);
+    }
+
+    return 0;
+}

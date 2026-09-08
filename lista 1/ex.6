@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+struct Jogador {
+    char nome[50];
+    int pontos;
+};
+
+int main() {
+    int n;
+
+    printf("Quantos jogadores deseja cadastrar? ");
+    scanf("%d", &n);
+
+    struct Jogador lista[n];
+
+    for (int i = 0; i < n; i++) {
+        printf("\nJogador %d - Nome: ", i + 1);
+        scanf(" %[^\n]", lista[i].nome);
+        printf("Jogador %d - Pontos: ", i + 1);
+        scanf("%d", &lista[i].pontos);
+    }
+
+    int idxMaior = 0;
+    int idxMenor = 0;
+
+    for (int i = 1; i < n; i++) {
+        if (lista[i].pontos > lista[idxMaior].pontos) {
+            idxMaior = i;
+        }
+        if (lista[i].pontos < lista[idxMenor].pontos) {
+            idxMenor = i;
+        }
+    }
+
+    printf("\n--- RANKING ---\n");
+    printf("Maior Pontuador: %s com %d pontos\n", lista[idxMaior].nome, lista[idxMaior].pontos);
+    printf("Menor Pontuador: %s com %d pontos\n", lista[idxMenor].nome, lista[idxMenor].pontos);
+
+    return 0;
+}
